@@ -1,0 +1,54 @@
+@property --r{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes bx-rot{to{--r:360deg}}
+
+
+
+
+@keyframes bx-jelly{30%{transform:scale(1.15,.82)}50%{transform:scale(.9,1.12)}70%{transform:scale(1.05,.96)}}
+
+
+
+
+.bx9::before,.bx9::after{content:"";position:absolute;inset:-4px;z-index:-1;border-radius:15px;background:conic-gradient(from var(--r),var(--a),var(--e),var(--a),var(--d),var(--a));animation:bx-rot 3s linear infinite}
+.bx9::after{filter:blur(11px);opacity:.8}
+.bx9>span::after{content:"";position:absolute;inset:-10px auto -10px -60%;width:35%;background:rgba(255,255,255,.55);transform:skewX(-25deg);animation:bx-sweep 2.4s ease-in-out infinite}
+@keyframes bx-sweep{60%,100%{left:150%}}
+@media (prefers-reduced-motion:reduce){.bx9,.bx9 *,.bx9::before,.bx9::after{animation:none!important}}
+
+.bx10{animation:bx-punch 2s ease-in-out infinite}
+.bx10::before,.bx10::after{content:"";position:absolute;inset:-4px;z-index:-1;border-radius:15px;background:conic-gradient(from var(--r),var(--a),var(--e),var(--a),var(--d),var(--a),var(--e),var(--a));animation:bx-rot 1.4s linear infinite}
+.bx10::after{inset:-11px;filter:blur(15px);animation:bx-rot 1.2s linear infinite,bx-flare .9s ease-in-out infinite alternate}
+.bx10>span{animation:bx-wave 1.3s ease-out infinite}
+@keyframes bx-punch{0%,62%,100%{transform:none}68%{transform:scale(1.1) rotate(-4deg)}74%{transform:scale(1.1) rotate(4deg)}80%{transform:scale(1.06) rotate(-2deg)}}
+@keyframes bx-flare{to{opacity:.45;transform:scale(1.12,1.2)}}
+@keyframes bx-wave{from{box-shadow:0 0 0 0 var(--e)}to{box-shadow:0 0 0 20px transparent}}
+@media (prefers-reduced-motion:reduce){.bx10,.bx10 *,.bx10::before,.bx10::after{animation:none!important}}
+
+.bx11{animation:bx-party 1.6s ease-in-out infinite}
+.bx11::before{content:"";position:absolute;inset:-6px;z-index:-1;border-radius:17px;background:repeating-conic-gradient(from var(--r),#fff 0 10deg,var(--a) 10deg 20deg);animation:bx-rot 4s linear infinite}
+.bx11::after{content:"";position:absolute;inset:-26px;z-index:-2;border-radius:50%;background:radial-gradient(circle,var(--a) 3px,transparent 4px) 0 0/23px 21px,radial-gradient(circle,var(--b) 3px,transparent 4px) 9px 11px/29px 25px;animation:bx-boom 1.6s ease-out infinite}
+@keyframes bx-party{0%,100%{transform:none}20%{transform:translateY(-7px) rotate(-7deg) scale(1.1)}40%{transform:scale(1.12,.88)}60%{transform:translateY(-4px) rotate(7deg) scale(1.06)}80%{transform:scale(.96,1.04)}}
+@keyframes bx-boom{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.bx11,.bx11 *,.bx11::before,.bx11::after{animation:none!important}}
+
+.bx12{animation:bx-flip 3.2s cubic-bezier(.6,-.3,.3,1.3) infinite}
+.bx12::before{content:"";position:absolute;inset:-4px;z-index:-1;border-radius:15px;background:conic-gradient(from var(--r),var(--d),var(--a),var(--b),var(--e),var(--b),var(--d));animation:bx-rot 1.2s linear infinite}
+.bx12::after{content:"";position:absolute;inset:-34px;z-index:-2;border-radius:50%;background:repeating-conic-gradient(from var(--r),var(--e) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(closest-side,#000 40%,transparent);mask:radial-gradient(closest-side,#000 40%,transparent);animation:bx-rot 6s linear infinite}
+@keyframes bx-flip{0%,60%{transform:perspective(300px) rotateX(0)}72%{transform:perspective(300px) rotateX(180deg) scale(1.25)}86%,100%{transform:perspective(300px) rotateX(360deg)}}
+@media (prefers-reduced-motion:reduce){.bx12,.bx12 *,.bx12::before,.bx12::after{animation:none!important}}
+
+
+
+
+
+
+
+
+
+
+
+@keyframes bx-breathe{0%,100%{box-shadow:0 0 0 0 var(--e)}50%{box-shadow:0 0 22px 8px var(--e)}}
+
+
+
+@keyframes bx-blob{33%{border-radius:40% 60% 60% 40%/50% 60% 40% 50%}66%{border-radius:55% 45% 35% 65%/40% 50% 50% 60%}}

@@ -1,0 +1,34 @@
+# ButtonCode
+
+> Free gallery of 14 web UI action buttons, each in 168 Tailwind CSS styles. A code like FS107 (2 letters for the action + 3 digits for the style) tells an AI exactly which button to build.
+
+Every code includes a native <button>, an aria-label, keyboard support and a visible focus ring.
+
+## Tools
+- [Page planner](https://button-code.github.io/track.html): pick one of 33 page templates (1 or 2 layers), define your own zones, preview on desktop, phone portrait and phone landscape; set one button style for the page, a zone or one button
+
+## Rules
+- [How codes work](https://button-code.github.io/codes.html): CODE = action (2 letters) + style (001–168); style = colour page × 28 + look
+
+## Actions
+- [Fullscreen (FS)](https://button-code.github.io/fullscreen.html): makes a chosen area fill the whole screen; FS001–FS168
+- [Exit Fullscreen (SH)](https://button-code.github.io/exit-fullscreen.html): leaves fullscreen and goes back to normal size; SH001–SH168
+- [Minimize (MN)](https://button-code.github.io/minimize.html): hides a window to the bottom; MN001–MN168
+- [Restore (RS)](https://button-code.github.io/restore.html): brings a hidden window back; RS001–RS168
+- [Open (OP)](https://button-code.github.io/open.html): opens a dialog; OP001–OP168
+- [Close (CL)](https://button-code.github.io/close.html): closes a dialog; CL001–CL168
+- [Expand (EX)](https://button-code.github.io/expand.html): opens hidden content below; EX001–EX168
+- [Collapse (CO)](https://button-code.github.io/collapse.html): folds content away; CO001–CO168
+- [Next (NX)](https://button-code.github.io/next.html): moves to the next slide; NX001–NX168
+- [Previous (PV)](https://button-code.github.io/previous.html): moves to the previous slide; PV001–PV168
+- [Play (PL)](https://button-code.github.io/play.html): plays a video, press again to pause; PL001–PL168
+- [Copy (CP)](https://button-code.github.io/copy.html): copies text to the clipboard; CP001–CP168
+- [Search (SE)](https://button-code.github.io/search.html): puts the cursor in the search box; SE001–SE168
+- [Download (DL)](https://button-code.github.io/download.html): downloads a file; DL001–DL168
+
+## Guides
+- [How do I tell AI to build a specific button?](https://button-code.github.io/guide-how-to-tell-ai-which-button-to-build.html): Give the AI a button code such as FS107.
+- [How do I make a fullscreen button in Tailwind CSS?](https://button-code.github.io/guide-tailwind-fullscreen-button.html): Use a native <button> with aria-label="Fullscreen" whose onclick calls element.requestFullscreen(), and a second button that calls document.exitFullscreen().
+- [How do I keep every button on a page the same style?](https://button-code.github.io/guide-same-button-style-whole-page.html): Pick one style number for the whole page, for example 107, so FS107, CL107 and NX107 all share one look.
+- [What can I use instead of Tailwind Plus for action buttons?](https://button-code.github.io/guide-tailwind-plus-alternative-action-buttons.html): Tailwind Plus stopped taking new customers on 9 September 2026, when Tailwind Labs joined Shopify; existing customers kept access.
+- [Why does my icon button need an aria-label?](https://button-code.github.io/guide-icon-button-accessible-name.html): An icon-only button has no visible text, so without an aria-label a screen reader only says "button".

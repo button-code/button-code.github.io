@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Button Page Planner: preview desktop and phone, one style per page, zone or button</title><meta name="description" content="Free planner for Tailwind CSS action buttons. Preview a page on desktop, phone upright and phone sideways at the same time, then set one ButtonCode style for the whole page, a zone or a single button."><link rel="canonical" href="https://button-code.github.io/track.html">
+<meta name="claude:search" content="A one-screen board that previews a five-zone tracking page on a computer, a phone held upright and a phone held sideways at the same time. Pick one of 168 Tailwind CSS button styles for every zone at once, or for a single zone, and watch all three previews change; a last step lets you pick each button by hand. Copies the codes, the code and an AI prompt. Black and gold.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="tw.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="tpl.css">
+<style>
+body{display:grid;gap:10px;padding:10px 12px;grid-template:auto auto minmax(0,1fr) auto/minmax(300px,.36fr) 1fr;grid-template-areas:"a d" "b d" "c d" "e e"}
+.z{background:var(--k2);border-radius:14px;padding:10px;position:relative}
+.z h2{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;white-space:nowrap}.no{width:24px;height:24px;border-radius:50%;background:var(--gold);color:#14110a;font-weight:900;font-size:14px;display:grid;place-items:center;flex:none}
+#z1{grid-area:a;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center}
+#big{width:84px;height:84px;border-radius:14px;display:grid;place-items:center;overflow:hidden}#big button{scale:.95}
+#z1 .r{display:grid;gap:8px}#z1 .r b{font-size:24px;font-weight:900;color:var(--gold);line-height:1}#z1 .b{display:flex;gap:6px}#z1 .b .act{flex:1;padding:0 8px}
+#z2{grid-area:b;display:grid;gap:8px}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.chip{min-height:46px;border-radius:10px;background:#0c0c0d;color:var(--pale);font-weight:800;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;border:2px solid #0000}.chip i{font-style:normal;font-size:13px;color:var(--mut);font-weight:700}.chip.own i{color:#4ade80}
+.sub{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.sub .chip{min-height:44px}.sub:empty{display:none}
+.lay{display:flex;gap:4px}.lay button{min-height:44px;padding:0 12px;border-radius:9px;background:#0c0c0d;font-weight:800;font-size:14px;color:var(--pale);white-space:nowrap}.lay [aria-pressed=true]{background:var(--gold);color:#14110a}
+.chip[aria-pressed=true]{background:var(--gold);color:#14110a}.chip[aria-pressed=true] i{color:#14110a}
+#z3{grid-area:c;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:8px}
+.dots{display:flex;gap:4px}.dot{flex:1;height:40px;min-width:0;border-radius:9px;color:#fff;font-weight:800;font-size:14px;border:2px solid #0000}.dot[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--gold)}
+.sw{display:grid;grid-template:repeat(7,minmax(0,1fr))/repeat(4,minmax(0,1fr));gap:4px}
+@media(max-height:780px) and (min-height:521px) and (min-width:821px){#big{width:52px;height:52px}#big button{scale:.7}#z1 h2,#z2 h2,#z3 h2{display:none}#z3{grid-template-rows:auto minmax(0,1fr)}#z1 .r b{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tg{grid-template-columns:repeat(6,1fr)}.chip b{display:none}.sw{grid-template:repeat(4,minmax(0,1fr))/repeat(7,minmax(0,1fr))}.s{padding-left:0}.s p{display:none}}
+.s{position:relative;border-radius:9px;display:grid;place-items:center;overflow:hidden;cursor:pointer;padding-left:22px}.s{min-height:0}.s>button{position:absolute;left:50%;top:50%;translate:-50% -50%;scale:var(--k,.7);pointer-events:none}.s p{position:absolute;left:5px;bottom:2px;font-size:13px;font-weight:800}
+.s:hover{box-shadow:0 0 0 2px var(--pale)}.s.on{box-shadow:0 0 0 2px #000,0 0 0 4px var(--gold);z-index:1}
+#z4{grid-area:d;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px}
+.hd{display:flex;align-items:center;gap:8px}.hd h2{flex:1;font-size:clamp(18px,1.8vw,26px)!important;font-weight:900!important}.hd h2 small{font-size:.6em;color:var(--mut);font-weight:700}
+.devs{display:grid;grid-template:"dk pp" 1.55fr "pl pp" 1fr/2.6fr 1fr;gap:10px;min-height:0}
+.cell{position:relative;display:grid;place-items:center;min-height:0;min-width:0;background:#0c0c0d;border-radius:12px}.cell>em{position:absolute;left:8px;top:6px;font-style:normal;font-size:13px;font-weight:800;color:var(--mut);z-index:3}
+.cell>.fx{position:absolute;right:4px;top:4px;z-index:3;width:44px;height:44px;border-radius:9px;color:var(--gold);font-size:20px}.cell>.fx:hover{background:#2c2614}
+.dev{position:relative;overflow:hidden;border-radius:10px;box-shadow:0 0 0 3px #3a3527}
+.c-dk{grid-area:dk}.c-pp{grid-area:pp}.c-pl{grid-area:pl}
+.one .cell{display:none}.one .cell.f{display:grid;grid-area:1/1/-1/-1}
+/* mock page inside the preview */
+.mk{position:absolute;left:0;top:0;transform-origin:0 0;background:#0c0c0d;color:#fff1c9;display:grid;gap:10px;padding:10px}
+.mk.sim.dk{grid-template:84px 1fr 96px/400px 1fr;grid-template-areas:"a a" "b c" "d d"}.mk.sim.pp{grid-template:84px 210px minmax(0,1fr) 92px/1fr;grid-template-areas:"a" "b" "c" "d"}.mk.sim.pl{grid-template:78px 1fr 84px/340px 1fr;grid-template-areas:"a c" "b c" "d c"}
+.sim .m1{grid-area:a;flex-direction:row;align-items:center;justify-content:space-between}.sim .m2{grid-area:b;justify-content:space-between}.sim .m3{grid-area:c;justify-content:flex-start}.sim .m4{grid-area:d;flex-direction:row;align-items:center;justify-content:space-between}.sim .m4 .mb,.sim .m1 .mb{position:static}
+.pp .big1,.pl .big1{font-size:40px}.pl.sim .m2 h4{font-size:15px}.big1{font-size:76px;font-weight:900;color:var(--gold);line-height:1}.bub{border-radius:16px;padding:12px 16px;background:#2c2614;width:70%;height:54px}.bub.r{align-self:flex-end;background:#3a3527}.m3 .mb{position:absolute;top:10px;right:12px}
+.mk.dk{width:1280px;height:800px;grid-template:150px 1fr 96px/420px 1fr;grid-template-areas:"a b" "c d" "e e"}
+.mk.pp{width:390px;height:844px;grid-template:92px 92px minmax(0,1fr) 92px 92px/1fr;grid-template-areas:"a" "b" "d" "c" "e"}
+.mk.pl{width:844px;height:390px;grid-template:1fr 1fr 1fr 1fr/320px 1fr;grid-template-areas:"a d" "b d" "c d" "e d"}
+.mz{background:#19191b;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;gap:10px;position:relative;cursor:pointer;box-shadow:0 0 0 3px #0000;transition:box-shadow .2s}
+.mz.t{box-shadow:0 0 0 4px var(--gold),0 0 26px rgba(227,185,79,.5)}.mz:hover{box-shadow:0 0 0 4px var(--pale)}
+.mz h4{font-size:17px;font-weight:900;margin:0;display:flex;gap:8px;align-items:center;white-space:nowrap}.mz h4 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#000;display:grid;place-items:center;font-size:15px}
+.mb{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.m1{grid-area:a}.m2{grid-area:b}.m3{grid-area:c}.m4{grid-area:d;justify-content:flex-start}.m5{grid-area:e;flex-direction:row;align-items:center;justify-content:flex-start;gap:22px}
+.pro .m4 .mb{position:absolute;top:10px;right:12px}.pro .m4 .ch{flex:1;margin-top:46px;border-radius:12px;background:repeating-linear-gradient(90deg,#2c2614 0 12%,#0000 12% 16%);opacity:.9;mask:linear-gradient(0deg,#000 30%,#0004)}
+.pp .mz:not(.m4),.pl .mz:not(.m4){flex-direction:row;align-items:center;justify-content:space-between}
+#z5{grid-area:e;padding:5px;display:grid;grid-template-columns:auto repeat(3,1fr);gap:6px;align-items:center}.row{min-height:44px;border-radius:9px;background:#0c0c0d;font-weight:700;font-size:15px;text-align:left;padding:0 14px;white-space:nowrap;display:flex;align-items:center;text-decoration:none;color:var(--pale)}.row[aria-expanded=true]{background:var(--gold);color:#14110a}a.row{border:1.5px solid var(--gold);color:var(--gold)}
+#pan{position:absolute;left:0;right:0;bottom:calc(100% + 6px);height:min(56dvh,430px);background:#000;border:2px solid var(--gold);border-radius:14px;padding:12px;z-index:30;display:none;grid-template-rows:minmax(0,1fr) auto;gap:10px}#pan.on{display:grid}
+#pan textarea{width:100%;height:100%;resize:none;background:#0c0c0d;color:#f4ecd6;border-radius:8px;padding:12px;font:13px/1.5 ui-monospace,Menlo,monospace}#pan .ft{display:flex;gap:8px;justify-content:flex-end}
+.zoom{grid-template:minmax(0,1fr)/1fr!important;grid-template-areas:"d"!important}.zoom .z:not(#z4){display:none}
+@media(max-width:820px) and (orientation:portrait){body{gap:5px;padding:5px;grid-template:auto auto auto minmax(0,1fr) auto/1fr;grid-template-areas:"a" "b" "c" "d" "e"}.z{padding:5px;border-radius:11px}
+.no{width:20px;height:20px;font-size:13px}#z1{grid-template-columns:auto 1fr auto;gap:8px}#big{width:44px;height:44px;border-radius:9px}#big button{scale:.6}#z1 h2{display:none}#z1 .r b{font-size:18px}#z1 .r{grid-column:2}#z1 .b{grid-column:3}#z1 .b .act{font-size:14px;padding:0 8px}#z1 .r span{font-size:13px}
+#z2 h2,#z3 h2{display:none}.tg{grid-template-columns:repeat(6,1fr);gap:3px}.chip{min-height:44px;font-size:13px}.chip i{font-size:13px}.chip b{display:none}
+.dot{height:34px;font-size:13px}.sw{grid-template:repeat(4,38px)/repeat(7,minmax(0,1fr));gap:3px}.s{padding:0}.s p{display:none}
+.hd h2{font-size:0!important;flex:0}.hd h2 .no{font-size:13px}.lay{flex:1}.lay button{flex:1;padding:0 4px;font-size:13px}.sub{grid-template-columns:repeat(5,1fr);gap:3px}.devs{grid-template:"dk dk" 1fr "pl pp" 1.1fr/1.9fr 1fr;gap:5px}.cell>em{font-size:13px;left:5px;top:2px}.cell>.fx{width:40px;height:40px;right:1px;top:1px}
+#z5{grid-template-columns:repeat(3,1fr);gap:4px}#z5>h2{display:none}.row{font-size:14px;padding:0 8px;justify-content:center}.row u{display:none}}
+@media(max-height:520px){body{gap:5px;padding:5px;grid-template:auto auto minmax(0,1fr) auto/280px 1fr;grid-template-areas:"a d" "b d" "c d" "c e"}.z{padding:5px;border-radius:10px}.no{width:20px;height:20px;font-size:13px}
+#z1{grid-template-columns:auto 1fr;gap:6px}#big{width:40px;height:40px;border-radius:8px}#big button{scale:.55}#z1 h2,#z1 .r span{display:none}#z1 .r b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#z1 .r{gap:4px}#z1 .b .act{min-height:36px;font-size:13px;padding:0 4px}
+#z2 h2,#z3 h2,#z5>h2{display:none}.tg{grid-template-columns:repeat(6,1fr);gap:2px}.chip{min-height:40px;font-size:13px}.chip b{display:none}
+.dot{height:30px;font-size:13px}.dots{gap:2px}.sw{grid-template:repeat(4,minmax(30px,1fr))/repeat(7,minmax(0,1fr));gap:2px}.s{padding:0}.s p{display:none}#z3{gap:4px}
+#z4{gap:4px}.hd h2{font-size:16px!important}.hd h2 small{display:none}.hd .act{min-height:36px}.devs{gap:5px}.cell>em{font-size:13px}
+#z5{grid-template-columns:repeat(3,1fr);gap:3px}.row{padding:0 4px;font-size:13px;min-height:38px;justify-content:center}.row u{display:none}.lay button{min-height:36px;padding:0 8px;font-size:13px}.sub{grid-template-columns:repeat(4,1fr);gap:2px}.sub .chip{min-height:38px}}
+</style></head><body>
+<section class="z" id="z1"><div id="big"></div><div class="r"><h2><span class="no">1</span>Whole-page style</h2><b id="allc"></b><span id="kc" style="font-size:13px;color:var(--mut)"></span></div><div class="b"><a class="act" href="./">← Home</a><button type="button" class="act go" id="cp">Copy plan</button></div></section>
+<nav class="z" id="z2"><h2><span class="no">2</span>Apply to: page → zone → button</h2><div class="tg" id="tg"></div><div class="sub" id="sub"></div></nav>
+<section class="z" id="z3"><h2><span class="no">3</span>Pick a style · 168</h2><div class="dots" id="dots"></div><div class="sw" id="sw"></div></section>
+<main class="z" id="z4"><div class="hd"><h2><span class="no">4</span>3 screens<small>Click a zone or a button in a screen to change only that</small></h2><div class="lay" id="lay"></div><button type="button" class="act" id="zm" aria-label="Enlarge">⤢</button></div><div class="devs" id="devs"></div></main>
+<section class="z" id="z5"><h2><span class="no">5</span></h2><button type="button" class="row foc" data-r="1">▸ 1 Code</button><button type="button" class="row foc" data-r="2">▸ 2 AI prompt</button><button type="button" class="row foc" data-r="3">▸ 3 How it works</button><div id="pan"></div></section>
+<div id="toast" role="status"></div>
+<dialog id="sheet"><h2></h2><textarea readonly aria-label="Text"></textarea><div><button type="button" class="act" data-x>Close</button><button type="button" class="act go" data-cp>Copy</button></div></dialog>
+<script src="buttons.js"></script><script src="en.js"></script><script src="tpl.js"></script>
+<script>{
+const $=i=>document.getElementById(i);let tz=0,tk='',open=0,one='',col=S(plan.all).ci;const KEY=()=>tk?`${plan.L}-${tz}-${tk}`:`${plan.L}-${tz}`,save=()=>store.set('btnplan2',plan);
+const DEV=[['dk','Desktop',1280,800],['pp','Phone upright',390,844],['pl','Phone sideways',844,390]];
+const cur=()=>!tz?plan.all:tk?eff(tz,tk):(plan.z[KEY()]||plan.all), kindOf=()=>tk||(tz?ZS()[tz-1][2][0]:'FS');
+$('devs').innerHTML=DEV.map(d=>`<div class="cell c-${d[0]}" data-d="${d[0]}"><em>${d[1]}</em><button type="button" class="fx foc" data-one="${d[0]}" aria-label="Only ${d[1]}">⤢</button><div class="dev"><div class="mk ${d[0]}"></div></div></div>`).join('');
+function mock(){const L=plan.L,layers=L==='pro'?2:1,Z=ZS(),n=Z.length,cols=n>=5?3:2;
+ const fill=(z,i)=>{const nm=z[1].toLowerCase();if(/key|goal|card/.test(nm))return '<div class="big5">5 steps</div>';if(/lesson|dialog|note|diary|chat/.test(nm))return '<div class="bub">Step 3 · Build</div><div class="bub r">Add the buttons</div>';if(/work/.test(nm))return '<div class="sk"></div>';return i%2?'<div class="sk"></div>':''};
+ const h=Z.map((z,i)=>`<section class="mz m${z[0]} ${(tz===z[0]&&!tk)||!tz?'t':''} ${n%2&&i===0?'wide':''}" data-z="${z[0]}"><h4><i>${z[0]}</i>${z[1]}</h4><div class="mb">${z[2].map(k=>`<span data-k="${k}" style="display:inline-flex;border-radius:14px;${tz===z[0]&&tk===k?'box-shadow:0 0 0 5px #e3b94f':''}">${btn(k,eff(z[0],k),{attr:'tabindex="-1"'})}</span>`).join('')}</div>${layers>1?'<div class="pg3"><u class="on">1</u><u>2</u><u>3</u></div>':''}${fill(z,i)}</section>`).join('');
+ document.querySelectorAll('.mk').forEach(m=>{const dv=m.dataset.dv||(m.dataset.dv=m.className.split(' ')[1]);m.className='mk v2 '+dv+' '+L;m.style.setProperty('--cols',cols);m.innerHTML=strip(plan.T.k,plan.T.c,layers)+`<div class="zg">${h}</div>`});fit();tplPanel()}
+function fit(){document.querySelectorAll('.cell').forEach(c=>{const d=DEV.find(x=>x[0]===c.dataset.d),r=c.getBoundingClientRect();if(!r.width)return;const s=Math.min((r.width-8)/d[2],(r.height-26)/d[3]),v=c.querySelector('.dev');v.style.width=d[2]*s+'px';v.style.height=d[3]*s+'px';v.style.marginTop='18px';v.firstChild.style.transform=`scale(${s})`})}
+function side(){const n=cur(),s=S(n);
+ $('big').style.background=S(plan.all).bg;$('big').innerHTML=btn('FS',plan.all,{attr:'tabindex="-1"'});$('allc').textContent=`${pad(plan.all)} ${S(plan.all).zh}`;
+ const zn=Object.keys(plan.z).filter(k=>k.startsWith(plan.L)).length,bn=Object.keys(plan.b).filter(k=>k.startsWith(plan.L)).length;$('kc').innerHTML=`${LAYOUTS[plan.L][0]} layout · zones ${zn} · buttons ${bn}`+(zn+bn?` <button type="button" id="kx" style="color:var(--gold);text-decoration:underline;min-height:24px">Reset</button>`:'');
+ $('lay').innerHTML=Object.entries(LAYOUTS).map(([k,y])=>`<button type="button" class="foc" data-l="${k}" aria-pressed="${plan.L===k}">${y[0]}<small style="display:block;font-size:10px;opacity:.7;font-weight:600">${k==='pro'?'2 layers':'1 layer'}</small></button>`).join('')+tplButton();
+ $('tg').innerHTML=[[0,'Page'],...ZS()].map(z=>{const own=z[0]&&plan.z[plan.L+'-'+z[0]];return `<button type="button" class="chip foc ${own?'own':''}" data-t="${z[0]}" aria-pressed="${tz===z[0]&&!tk}">${z[0]?`Zone ${z[0]}<b>${z[1]}</b>`:'Whole page'}<i>${pad(z[0]?(own||plan.all):plan.all)}</i></button>`}).join('')+'<button type="button" class="chip foc" id="zedit" style="border:1px dashed var(--gold)">✎ Edit<b>zones</b><i>'+ZS().length+'</i></button>';
+ $('sub').innerHTML=tz?ZS()[tz-1][2].map(k=>{const own=plan.b[`${plan.L}-${tz}-${k}`];return `<button type="button" class="chip foc ${own?'own':''}" data-k="${k}" aria-pressed="${tk===k}">${A(k).zh}<i>${pad(eff(tz,k))}</i></button>`}).join(''):'';
+ $('dots').innerHTML=COLORS.map((c,i)=>`<button type="button" class="dot foc" data-col="${i}" aria-pressed="${i===col}" aria-label="${c[0]} ${c[1]}" style="background:${c[2]};${i?'':'color:#14110a'}">${c[0]}</button>`).join('');
+ $('sw').innerHTML=STYLES.filter(x=>x.ci===col).map(x=>`<div class="s ${x.n===n?'on':''}" data-n="${x.n}" title="${pad(x.n)} ${x.zh}" style="background:${x.bg};color:${x.ink}">${btn(kindOf(),x.n,{attr:'tabindex="-1"'})}<p>${pad(x.n)}</p></div>`).join('');
+ const r=$('sw').firstElementChild?.getBoundingClientRect();if(r)$('sw').style.setProperty('--k',Math.max(.4,Math.min(.85,(r.height-4)/52,(r.width-(innerWidth>820&&innerHeight>520?44:4))/60)));
+ panel()}
+function draw(){side();mock()}
+function panel(){$('pan').classList.toggle('on',!!open);document.querySelectorAll('.row[data-r]').forEach(b=>{const o=b.dataset.r==open;b.setAttribute('aria-expanded',o);b.firstChild.data=(o?'▾':'▸')+b.firstChild.data.slice(1)});if(!open)return;
+ $('pan').innerHTML=open==3?'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">'+[['1','Pick a layout'],['2','Page → zone → button'],['3','Click a style, copy the plan']].map(x=>`<div style="background:var(--k2);border-radius:12px;display:grid;place-items:center;text-align:center;font-weight:800;padding:8px"><b style="font-size:clamp(26px,5vh,48px);color:var(--gold)">${x[0]}</b>${x[1]}</div>`).join('')+'</div><div class="ft"><button type="button" class="act" data-f="shut">Close</button></div>':`<textarea readonly aria-label="Text"></textarea><div class="ft"><button type="button" class="act" data-f="label">${label?'✓ With text':'Add text'}</button><button type="button" class="act go" data-f="ptext">Copy</button><button type="button" class="act" data-f="shut">Close</button></div>`;
+ if(open!=3)$('pan').querySelector('textarea').value=open==1?planCode():planPrompt()}
+function setStyle(n){if(!tz){plan.all=n;for(const k in plan.z)if(k.startsWith(plan.L))delete plan.z[k];for(const k in plan.b)if(k.startsWith(plan.L))delete plan.b[k]}else if(tk){const up=plan.z[`${plan.L}-${tz}`]||plan.all;if(n===up)delete plan.b[KEY()];else plan.b[KEY()]=n}else{if(n===plan.all)delete plan.z[KEY()];else plan.z[KEY()]=n;ZS()[tz-1][2].forEach(k=>delete plan.b[`${plan.L}-${tz}-${k}`])}save();draw();
+ toast(!tz?`✓ Whole page ${pad(n)} ${S(n).zh}`:tk?`✓ Zone ${tz} ${A(tk).zh} ${code(tk,n)}`:`✓ Zone ${tz} ${ZS()[tz-1][1]} ${pad(n)}`);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll(!tz?'.mz button':tk?`.mz.m${tz} [data-k=${tk}] button`:`.mz.m${tz} button`).forEach((b,i)=>b.animate([{transform:'scale(.4)',opacity:0},{transform:'scale(1.15)'},{transform:'none',opacity:1}],{duration:420,delay:i%5*40,easing:'cubic-bezier(.3,1.4,.5,1)'}))}
+$('tg').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tz=+b.dataset.t;tk='';col=S(cur()).ci;draw()}};
+$('sub').onclick=e=>{const b=e.target.closest('[data-k]');if(b){tk=tk===b.dataset.k?'':b.dataset.k;col=S(cur()).ci;draw()}};
+$('lay').onclick=e=>{if(e.target.closest('#tplb')){tplOpen=!tplOpen;side();tplPanel();return}const b=e.target.closest('[data-l]');if(b){plan.L=b.dataset.l;tz=0;tk='';save();draw()}};
+$('z4').addEventListener('click',e=>{const t=e.target.closest('[data-tpl]'),c=e.target.closest('[data-sc]');if(t){plan.T.k=t.dataset.tpl;if(!TP(plan.T.k).c)plan.T.c=plan.T.c||2;save();mock();toast('✓ Template '+plan.T.k+' '+TP(plan.T.k).n);side()}else if(c){plan.T.c=+c.dataset.sc;save();mock()}else if(e.target.id==='tplx'){tplOpen=false;side();tplPanel()}});
+$('tg').addEventListener('click',e=>{if(e.target.closest('#zedit'))zoneEditor()});
+$('dots').onclick=e=>{const b=e.target.closest('[data-col]');if(b){col=+b.dataset.col;side()}};
+$('sw').onclick=e=>{const s=e.target.closest('[data-n]');if(s)setStyle(+s.dataset.n)};
+$('devs').onclick=e=>{const o=e.target.closest('[data-one]');if(o){one=one===o.dataset.one?'':o.dataset.one;$('devs').classList.toggle('one',!!one);document.querySelectorAll('.cell').forEach(c=>c.classList.toggle('f',c.dataset.d===one));requestAnimationFrame(fit);return}
+ const z=e.target.closest('.mz');if(!z)return;const zi=+z.dataset.z,k=e.target.closest('[data-k]')?.dataset.k;if(k){tz=zi;tk=tk===k&&tz===zi?'':k}else{tk='';tz=tz===zi?0:zi}col=S(cur()).ci;draw()};
+$('z1').onclick=e=>{if(e.target.id==='kx'){for(const k in plan.z)if(k.startsWith(plan.L))delete plan.z[k];for(const k in plan.b)if(k.startsWith(plan.L))delete plan.b[k];save();draw()}};
+$('cp').onclick=()=>copy(planText(),'Plan copied');
+$('zm').onclick=()=>{document.body.classList.toggle('zoom');requestAnimationFrame(fit)};
+$('z5').onclick=e=>{const r=e.target.closest('[data-r]');if(r){open=open==r.dataset.r?0:+r.dataset.r;panel()}};
+document.addEventListener('click',e=>{const f=e.target.closest('[data-f]')?.dataset.f;if(!f)return;({shut:()=>{open=0;panel()},ptext:()=>copy($('pan').querySelector('textarea').value,'Copied'),label:()=>{label=!label;store.set('btnkit-label',label);panel()}})[f]()});
+addEventListener('keydown',e=>{if(e.key!=='Escape'||$('sheet').open)return;if(tplOpen){tplOpen=false;side();tplPanel();return}if(open){open=0;panel()}else if(one){one='';$('devs').classList.remove('one');requestAnimationFrame(fit)}else{document.body.classList.remove('zoom');requestAnimationFrame(fit)}});
+window.redraw=()=>{tz=0;tk='';draw()};new ResizeObserver(fit).observe($('devs'));addEventListener('resize',side);draw()}</script></body></html>
