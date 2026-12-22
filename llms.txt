@@ -32,3 +32,9 @@ Every code includes a native <button>, an aria-label, keyboard support and a vis
 - [How do I keep every button on a page the same style?](https://button-code.github.io/guide-same-button-style-whole-page.html): Pick one style number for the whole page, for example 107, so FS107, CL107 and NX107 all share one look.
 - [What can I use instead of Tailwind Plus for action buttons?](https://button-code.github.io/guide-tailwind-plus-alternative-action-buttons.html): Tailwind Plus stopped taking new customers on 9 September 2026, when Tailwind Labs joined Shopify; existing customers kept access.
 - [Why does my icon button need an aria-label?](https://button-code.github.io/guide-icon-button-accessible-name.html): An icon-only button has no visible text, so without an aria-label a screen reader only says "button".
+
+- [Bin Chang](https://button-code.github.io/author.html): Bin Chang is the editor responsible for ButtonCode: 10 years on factory floors in 5 countries. Who he is, how this site is put together, and how to report an error.
+
+## Related sites (same editor)
+- [OpsProof](https://opsprooflab.github.io/): free course: slides to web pages with AI
+- [一人一本](https://onebook8boxes.github.io/): 把你的工作寫成一頁書
