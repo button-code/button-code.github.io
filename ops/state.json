@@ -1,0 +1,100 @@
+{
+ "site": "https://button-code.github.io/",
+ "theme": "One page, one screen: phone upright, phone sideways, laptop, desktop",
+ "articles": [
+  {
+   "file": "guide-one-screen-web-page.html",
+   "published": "2026-12-23",
+   "impr": 0,
+   "clicks": 0,
+   "asof": "2026-12-21"
+  },
+  {
+   "file": "guide-how-to-tell-ai-which-button-to-build.html",
+   "published": "2026-12-18",
+   "impr": 0,
+   "clicks": 0,
+   "asof": "2026-12-21"
+  },
+  {
+   "file": "guide-same-button-style-whole-page.html",
+   "published": "2026-12-18",
+   "impr": 0,
+   "clicks": 0,
+   "asof": "2026-12-21"
+  },
+  {
+   "file": "guide-tailwind-fullscreen-button.html",
+   "published": "2026-12-18",
+   "impr": 0,
+   "clicks": 0,
+   "asof": "2026-12-21"
+  },
+  {
+   "file": "guide-tailwind-plus-alternative-action-buttons.html",
+   "published": "2026-12-18",
+   "impr": 0,
+   "clicks": 0,
+   "asof": "2026-12-21"
+  },
+  {
+   "file": "guide-icon-button-accessible-name.html",
+   "published": "2026-12-18",
+   "impr": 0,
+   "clicks": 0,
+   "asof": "2026-12-21"
+  }
+ ],
+ "topics": [
+  {
+   "q": "Why does my website look broken when I turn my phone sideways?",
+   "done": ""
+  },
+  {
+   "q": "100vh, 100dvh or 100svh: which one keeps a page on one screen?",
+   "done": ""
+  },
+  {
+   "q": "How do I make a dashboard fit one screen without scrolling?",
+   "done": ""
+  },
+  {
+   "q": "How do I send slides as a link that works on a phone?",
+   "done": ""
+  },
+  {
+   "q": "Where does the extra content go if a page must not scroll?",
+   "done": ""
+  },
+  {
+   "q": "How do I fit a wide table on a phone screen?",
+   "done": ""
+  },
+  {
+   "q": "What should I tell AI so the page fits phone and desktop?",
+   "done": ""
+  },
+  {
+   "q": "How do I test a page at phone and desktop sizes in one minute?",
+   "done": ""
+  },
+  {
+   "q": "Does a no-scroll page still work when people enlarge the text?",
+   "done": ""
+  },
+  {
+   "q": "Can Google read content inside tabs on a one-screen page?",
+   "done": ""
+  },
+  {
+   "q": "How do I fix a home page that scrolls 3 screens on a phone?",
+   "done": ""
+  },
+  {
+   "q": "How many zones fit on one phone screen?",
+   "done": ""
+  }
+ ],
+ "metrics": [],
+ "log": []
+}
