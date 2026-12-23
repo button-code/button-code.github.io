@@ -27,6 +27,8 @@ Every code includes a native <button>, an aria-label, keyboard support and a vis
 - [Download (DL)](https://button-code.github.io/download.html): downloads a file; DL001–DL168
 
 ## Guides
+- [All guides](https://button-code.github.io/guides.html): six short guides, one screen each
+- [How do I make a web page fit one screen on phone and desktop?](https://button-code.github.io/guide-one-screen-web-page.html): Lock the page to height:100dvh, share the space with CSS grid, and add a rule for short screens such as @media (max-height:560px). We measured 23 home pages we built with AI: 16 fit one screen on a phone upright, a phone sideways, a laptop and a desktop. 14 of those 16 had a short-screen rule; only 1 of the 7 that failed had one.
 - [How do I tell AI to build a specific button?](https://button-code.github.io/guide-how-to-tell-ai-which-button-to-build.html): Give the AI a button code such as FS107.
 - [How do I make a fullscreen button in Tailwind CSS?](https://button-code.github.io/guide-tailwind-fullscreen-button.html): Use a native <button> with aria-label="Fullscreen" whose onclick calls element.requestFullscreen(), and a second button that calls document.exitFullscreen().
 - [How do I keep every button on a page the same style?](https://button-code.github.io/guide-same-button-style-whole-page.html): Pick one style number for the whole page, for example 107, so FS107, CL107 and NX107 all share one look.
