@@ -7,42 +7,78 @@
    "published": "2026-12-23",
    "impr": 0,
    "clicks": 0,
-   "asof": "2026-12-21"
+   "asof": "2026-12-22",
+   "index": {
+    "d": "2026-12-24",
+    "s": "未編入",
+    "why": "Google 無法辨識的網址（還沒發現）",
+    "req": false
+   }
   },
   {
    "file": "guide-how-to-tell-ai-which-button-to-build.html",
    "published": "2026-12-18",
    "impr": 0,
    "clicks": 0,
-   "asof": "2026-12-21"
+   "asof": "2026-12-22",
+   "index": {
+    "d": "2026-12-24",
+    "s": "未編入",
+    "why": "Google 無法辨識的網址（還沒發現）",
+    "req": false
+   }
   },
   {
    "file": "guide-same-button-style-whole-page.html",
    "published": "2026-12-18",
    "impr": 0,
    "clicks": 0,
-   "asof": "2026-12-21"
+   "asof": "2026-12-22",
+   "index": {
+    "d": "2026-12-24",
+    "s": "未編入",
+    "why": "Google 無法辨識的網址（還沒發現）",
+    "req": false
+   }
   },
   {
    "file": "guide-tailwind-fullscreen-button.html",
    "published": "2026-12-18",
    "impr": 0,
    "clicks": 0,
-   "asof": "2026-12-21"
+   "asof": "2026-12-22",
+   "index": {
+    "d": "2026-12-24",
+    "s": "未編入",
+    "why": "Google 無法辨識的網址（還沒發現）",
+    "req": false
+   }
   },
   {
    "file": "guide-tailwind-plus-alternative-action-buttons.html",
    "published": "2026-12-18",
    "impr": 0,
    "clicks": 0,
-   "asof": "2026-12-21"
+   "asof": "2026-12-22",
+   "index": {
+    "d": "2026-12-24",
+    "s": "未編入",
+    "why": "Google 無法辨識的網址（還沒發現）",
+    "req": false
+   }
   },
   {
    "file": "guide-icon-button-accessible-name.html",
    "published": "2026-12-18",
    "impr": 0,
    "clicks": 0,
-   "asof": "2026-12-21"
+   "asof": "2026-12-22",
+   "index": {
+    "d": "2026-12-24",
+    "s": "未編入",
+    "why": "Google 無法辨識的網址（還沒發現）",
+    "req": false
+   }
   }
  ],
  "topics": [
@@ -95,6 +131,36 @@
    "done": ""
   }
  ],
- "metrics": [],
- "log": []
+ "metrics": [
+  {
+   "d": "2026-12-24",
+   "gsc_asof": "2026-12-22",
+   "impr": 0,
+   "clicks": 0,
+   "pos": null,
+   "queries": 0,
+   "indexed": 1,
+   "indexed_asof": "2026-12-21",
+   "sitemap_urls": 25,
+   "sitemap_gsc": "無法擷取（2026-12-18 送出，尚未讀取）"
+  }
+ ],
+ "log": [
+  {
+   "d": "2026-12-24",
+   "done": "只看數字，沒有改頁：曝光 0、點擊 0。網址審查 8 頁：首頁已編入；6 篇文章與 guides.html 未編入，原因都是 Google 還沒發現。線上 sitemap.xml 正常（200、25 個網址）。本週（12/21–12/27）改 0 頁。",
+   "stuck": "要求建立索引：當日配額已滿，0 頁送出",
+   "next": "明天照 index_queue 順序補送要求建立索引"
+  }
+ ],
+ "seo_edits": [],
+ "index_queue": [
+  "guide-one-screen-web-page.html",
+  "guide-how-to-tell-ai-which-button-to-build.html",
+  "guide-same-button-style-whole-page.html",
+  "guide-tailwind-fullscreen-button.html",
+  "guide-tailwind-plus-alternative-action-buttons.html",
+  "guide-icon-button-accessible-name.html",
+  "guides.html"
+ ]
 }
