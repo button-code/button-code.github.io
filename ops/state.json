@@ -7,12 +7,13 @@
    "published": "2026-12-23",
    "impr": 0,
    "clicks": 0,
-   "asof": "2026-12-23",
+   "asof": "2026-12-26",
    "index": {
-    "d": "2026-12-25",
+    "d": "2026-12-26",
     "s": "未編入",
     "why": "Google 無法辨識的網址（還沒發現）",
-    "req": false
+    "req": true,
+    "req_d": "2026-12-26"
    }
   },
   {
@@ -20,9 +21,9 @@
    "published": "2026-12-18",
    "impr": 0,
    "clicks": 0,
-   "asof": "2026-12-23",
+   "asof": "2026-12-26",
    "index": {
-    "d": "2026-12-24",
+    "d": "2026-12-25",
     "s": "未編入",
     "why": "Google 無法辨識的網址（還沒發現）",
     "req": false
@@ -33,9 +34,9 @@
    "published": "2026-12-18",
    "impr": 0,
    "clicks": 0,
-   "asof": "2026-12-23",
+   "asof": "2026-12-26",
    "index": {
-    "d": "2026-12-24",
+    "d": "2026-12-25",
     "s": "未編入",
     "why": "Google 無法辨識的網址（還沒發現）",
     "req": false
@@ -46,9 +47,9 @@
    "published": "2026-12-18",
    "impr": 0,
    "clicks": 0,
-   "asof": "2026-12-23",
+   "asof": "2026-12-26",
    "index": {
-    "d": "2026-12-24",
+    "d": "2026-12-25",
     "s": "未編入",
     "why": "Google 無法辨識的網址（還沒發現）",
     "req": false
@@ -59,9 +60,9 @@
    "published": "2026-12-18",
    "impr": 0,
    "clicks": 0,
-   "asof": "2026-12-23",
+   "asof": "2026-12-26",
    "index": {
-    "d": "2026-12-24",
+    "d": "2026-12-25",
     "s": "未編入",
     "why": "Google 無法辨識的網址（還沒發現）",
     "req": false
@@ -72,9 +73,9 @@
    "published": "2026-12-18",
    "impr": 0,
    "clicks": 0,
-   "asof": "2026-12-23",
+   "asof": "2026-12-26",
    "index": {
-    "d": "2026-12-24",
+    "d": "2026-12-25",
     "s": "未編入",
     "why": "Google 無法辨識的網址（還沒發現）",
     "req": false
@@ -155,6 +156,18 @@
    "indexed_asof": "2026-12-21",
    "sitemap_urls": 25,
    "sitemap_gsc": "無法擷取（2026-12-18 送出，尚未讀取）"
+  },
+  {
+   "d": "2026-12-26",
+   "gsc_asof": "2026-12-24",
+   "impr": 0,
+   "clicks": 0,
+   "pos": null,
+   "queries": 0,
+   "indexed": 1,
+   "indexed_asof": "2026-12-21",
+   "sitemap_urls": 25,
+   "sitemap_gsc": "等待中，上次讀取從未（官方資料試算表 2026-12-25）"
   }
  ],
  "log": [
@@ -169,11 +182,16 @@
    "done": "只看數字，沒有改頁：曝光 0、點擊 0（資料到 12/23）。已編入 1 頁（報表到 12/21）。今天只重查 guide-one-screen-web-page.html：仍未編入，原因是 Google 還沒發現；其他頁沿用 12/24 的結果。本週（12/21–12/27）改 0 頁。",
    "stuck": "要求建立索引：送第 1 頁就顯示超過單日配額，0 頁送出",
    "next": "明天照 index_queue 順序補送，每天最多 2 頁"
+  },
+  {
+   "d": "2026-12-26",
+   "done": "只看數字，沒有改頁：曝光 0、點擊 0（資料到 12/24）。已編入 1 頁（報表到 12/21）。要求建立索引送出 2 頁：首頁（上次檢索 12/18）、guide-one-screen-web-page.html。其他 23 頁照官方資料試算表 12/25 的查詢：都還沒被 Google 發現。本週（12/21–12/27）改 0 頁。",
+   "stuck": "",
+   "next": "送過的 2 頁不重送；明天照 index_queue 順序送 2 頁，先看首頁上次檢索日有沒有更新"
   }
  ],
  "seo_edits": [],
  "index_queue": [
-  "guide-one-screen-web-page.html",
   "guide-how-to-tell-ai-which-button-to-build.html",
   "guide-same-button-style-whole-page.html",
   "guide-tailwind-fullscreen-button.html",
