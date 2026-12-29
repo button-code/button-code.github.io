@@ -10,6 +10,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:900;font-size:18px;white-space:nowrap}
 .logo i{font-style:normal;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:13px;color:#120d00;background:conic-gradient(from 210deg,var(--g),var(--g2),var(--g));box-shadow:0 0 18px #ffd23f88}
 .logo span{color:var(--g)}
+.logo:has(+.by-trione) b{transform:translateY(-8px)}.by-trione{position:absolute;left:54px;top:50%;margin-top:3px;font-size:12px;line-height:1;padding:3px 0 4px;color:#b9bdc7;text-decoration:none;white-space:nowrap}.by-trione:hover{color:var(--g)}@media (max-width:820px){.by-trione{top:26px}}@media (max-width:380px){.by-trione{top:19px;margin:0;left:50px}}@media (orientation:landscape) and (max-height:500px){.by-trione{display:none}}
 .acts{flex:1;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;position:relative}
 .act{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px;border-radius:10px;text-decoration:none;color:var(--mu);border:1px solid transparent;transition:.2s}
 .act svg{width:20px;height:20px}.act b{font-size:12px;letter-spacing:.04em}.act span{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
