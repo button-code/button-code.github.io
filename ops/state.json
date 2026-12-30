@@ -5,9 +5,9 @@
   {
    "file": "guide-one-screen-web-page.html",
    "published": "2026-12-23",
-   "impr": 0,
+   "impr": 2,
    "clicks": 0,
-   "asof": "2026-12-27",
+   "asof": "2026-12-28",
    "index": {
     "d": "2026-12-27",
     "s": "已編入",
@@ -194,6 +194,19 @@
    "indexed_inspect": 2,
    "sitemap_urls": 25,
    "sitemap_gsc": "未檢查"
+  },
+  {
+   "d": "2026-12-30",
+   "gsc_asof": "2026-12-28",
+   "impr": 11,
+   "clicks": 0,
+   "pos": 41.2,
+   "queries": 3,
+   "indexed": 2,
+   "indexed_asof": "2026-12-29",
+   "indexed_inspect": null,
+   "sitemap_urls": 25,
+   "sitemap_gsc": "未檢查"
   }
  ],
  "log": [
@@ -226,6 +239,12 @@
    "done": "只看數字，沒有改頁：第一次有曝光，首頁 4 次、點擊 0、排名 66.3（資料到 12/27）；已編入 2 頁。12/28 沒有做。本週（12/28–1/3）改 0 頁。",
    "stuck": "要求建立索引：guides.html 仍是「Google 無法辨識的網址」，送出時顯示超過單日配額，0 頁送出",
    "next": "明天先送 guides.html，再照 index_queue 順序，每天最多 2 頁；首頁曝光才 4 次，先不改標題"
+  },
+  {
+   "d": "2026-12-30",
+   "done": "只看數字，沒有改頁：28 天曝光 11、點擊 0（首頁 9 次排名 42.2、guide-one-screen-web-page 2 次排名 36.5，資料到 12/28）。首頁的搜尋詞是 buttonspace（4 次，排名 85.8）、button code（1 次，排名 7）、full screen homepage（1 次），大多不是在找這個站，所以不改首頁標題。本週（12/28–1/3）改 0 頁。",
+   "stuck": "要求建立索引：同一個 Google 帳號今天的配額已用完（12:07 送別站時顯示），沒有送",
+   "next": "明天先送 guides.html；guide-one-screen-web-page 滿 14 天（1/6）再看排名決定改不改"
   }
  ],
  "seo_edits": [],
