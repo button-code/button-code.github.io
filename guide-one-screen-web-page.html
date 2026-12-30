@@ -35,4 +35,4 @@ document.getElementById('pv').onclick=e=>{e.preventDefault();go(c-1)};document.g
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(c+1);if(e.key==='ArrowLeft')go(c-1)});
 const b=document.getElementById('cpp');if(b)b.onclick=async()=>{const t=document.getElementById('toast');try{await navigator.clipboard.writeText(document.getElementById('pr').textContent);t.textContent='Prompt copied'}catch{t.textContent='Select the text and copy'}t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)};
 fromHash()})();
-</script></body></html>
+</script><script>(function(){try{var S='buttoncode',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})}).catch(function(){})}catch(e){}})();</script></body></html>

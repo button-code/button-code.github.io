@@ -35,3 +35,4 @@ if(f){const q=document.getElementById('q'),hit=document.getElementById('hit'),sl
  document.getElementById('planbig').onclick=()=>{const p=parse(q.value);if(p)setPlan(p[1])};
  f.onsubmit=e=>{e.preventDefault();const p=parse(q.value);if(p&&matchMedia('(max-width:820px)').matches){location.href=`${slug(p[0])}/#${p[0]+pad(p[1])}`;return}show()};q.oninput=()=>{if(parse(q.value))show()};show();}
 })();
+(function(){try{var S='buttoncode',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})}).catch(function(){})}catch(e){}})();
