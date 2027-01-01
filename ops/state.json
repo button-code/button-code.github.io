@@ -207,6 +207,19 @@
    "indexed_inspect": null,
    "sitemap_urls": 25,
    "sitemap_gsc": "未檢查"
+  },
+  {
+   "d": "2027-01-01",
+   "gsc_asof": "2026-12-30",
+   "impr": 20,
+   "clicks": 0,
+   "pos": 40.6,
+   "queries": null,
+   "indexed": 2,
+   "indexed_asof": "2027-01-01",
+   "indexed_inspect": null,
+   "sitemap_urls": 25,
+   "sitemap_gsc": "未檢查"
   }
  ],
  "log": [
@@ -251,6 +264,12 @@
    "done": "只看數字，沒有改頁：SEO 官方資料還是 12/30 那份（曝光 11、點擊 0，資料到 12/28），沒有新的可判斷。本週（12/28–1/3）改 0 頁。",
    "stuck": "要求建立索引：同一個 Google 帳號 10:53 那趟就顯示單日配額已滿，沒有送；11:53 那趟電腦斷線沒做，14:53 補看",
    "next": "1/1 先送 guides.html；guide-one-screen-web-page 滿 14 天（1/6）再看排名決定改不改"
+  },
+  {
+   "d": "2027-01-01",
+   "done": "只看數字，沒有改頁：28 天曝光 20、點擊 0、排名 40.6（首頁 17 次、guide-one-screen-web-page 3 次，資料到 12/30）；已編入 2 頁。本週（12/28–1/3）改 0 頁。",
+   "stuck": "要求建立索引：guides.html 仍是「Google 無法辨識的網址」，12:15 送出時顯示超過單日配額，0 頁送出",
+   "next": "明天先送 guides.html；guide-one-screen-web-page 滿 14 天（1/6）再看排名決定改不改"
   }
  ],
  "seo_edits": [],
